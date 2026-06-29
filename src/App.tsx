@@ -4,15 +4,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Use import.meta.env.BASE_URL so paths are relative to the deployed subpath
+// (works at /studio-ms/ through the hub proxy and at / when served standalone)
+const BASE = import.meta.env.BASE_URL;
 const PHOTOS = [
-  { src: "/assets/web/DSCF0018.jpg", title: "Untitled No. 01", tag: "Hafnarfjörður, 2023" },
-  { src: "/assets/web/DSCF0092.jpg", title: "Untitled No. 02", tag: "Hafnarfjörður, 2023" },
-  { src: "/assets/web/DSCF0099.jpg", title: "Untitled No. 03", tag: "Hafnarfjörður, 2023" },
-  { src: "/assets/web/DSCF0127.jpg", title: "Untitled No. 04", tag: "Reykjavík, 2023" },
-  { src: "/assets/web/DSCF0175.jpg", title: "Untitled No. 05", tag: "Hafnarfjörður, 2024" },
-  { src: "/assets/web/DSCF0192.jpg", title: "Untitled No. 06", tag: "Hafnarfjörður, 2024" },
-  { src: "/assets/web/DSCF0225.jpg", title: "Untitled No. 07", tag: "Hafnarfjörður, 2024" },
-  { src: "/assets/web/DSCF0944.jpg", title: "Untitled No. 08", tag: "Hafnarfjörður, 2024" },
+  { src: `${BASE}assets/web/DSCF0018.jpg`, title: "Untitled No. 01", tag: "Hafnarfjörður, 2023" },
+  { src: `${BASE}assets/web/DSCF0092.jpg`, title: "Untitled No. 02", tag: "Hafnarfjörður, 2023" },
+  { src: `${BASE}assets/web/DSCF0099.jpg`, title: "Untitled No. 03", tag: "Hafnarfjörður, 2023" },
+  { src: `${BASE}assets/web/DSCF0127.jpg`, title: "Untitled No. 04", tag: "Reykjavík, 2023" },
+  { src: `${BASE}assets/web/DSCF0175.jpg`, title: "Untitled No. 05", tag: "Hafnarfjörður, 2024" },
+  { src: `${BASE}assets/web/DSCF0192.jpg`, title: "Untitled No. 06", tag: "Hafnarfjörður, 2024" },
+  { src: `${BASE}assets/web/DSCF0225.jpg`, title: "Untitled No. 07", tag: "Hafnarfjörður, 2024" },
+  { src: `${BASE}assets/web/DSCF0944.jpg`, title: "Untitled No. 08", tag: "Hafnarfjörður, 2024" },
 ];
 
 const SERVICES = [
@@ -146,7 +149,7 @@ function App() {
       {/* HERO */}
       <header ref={heroRef} className="hero" id="top">
         <div className="hero__media">
-          <img src="/assets/web/DSCF0127.jpg" alt="Hero" />
+          <img src={`${BASE}assets/web/DSCF0127.jpg`} alt="Hero" />
         </div>
         <div className="hero__scrim" />
         <div className="hero__meta">{time} · UTC</div>
@@ -290,7 +293,7 @@ function App() {
 
       {/* FEATURE */}
       <section className="feature">
-        <img className="feature__img" src="/assets/web/DSCF0944.jpg" alt="Featured" />
+        <img className="feature__img" src={`${BASE}assets/web/DSCF0944.jpg`} alt="Featured" />
         <div className="feature__caption">— From the field, 2024</div>
       </section>
 
